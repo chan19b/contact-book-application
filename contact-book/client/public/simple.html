@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Contact Book</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .login { max-width: 400px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; }
+        input { width: 100%; padding: 10px; margin: 10px 0; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <div class="login">
+        <h1>Contact Book</h1>
+        <h2>Login</h2>
+        <input type="email" placeholder="Email" value="demo@example.com">
+        <input type="password" placeholder="Password" value="password">
+        <button onclick="login()">Login</button>
+        <p id="status"></p>
+    </div>
+    
+    <script>
+        async function login() {
+            document.getElementById('status').textContent = 'Logging in...';
+            try {
+                const response = await fetch('http://localhost:3000/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'demo@example.com', password: 'password' })
+                });
+                const data = await response.json();
+                document.getElementById('status').textContent = response.ok ? 'Login successful!' : 'Login failed: ' + data.message;
+            } catch (err) {
+                document.getElementById('status').textContent = 'Error: ' + err.message;
+            }
+        }
+    </script>
+</body>
+</html>
