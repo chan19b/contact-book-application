@@ -3,18 +3,29 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Org } from '../orgs/schemas/org.schema';
 import { Contact } from '../contacts/schemas/contact.schema';
+import { User } from '../auth/user.schema';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class SeedService {
   constructor(
     @InjectModel(Org.name) private orgModel: Model<Org>,
     @InjectModel(Contact.name) private contactModel: Model<Contact>,
+    @InjectModel(User.name) private userModel: Model<User>,
   ) {}
 
   async seedData() {
     // Check if data already exists
     const orgCount = await this.orgModel.countDocuments();
     if (orgCount > 0) return;
+
+    // Create demo users
+    const hashedPassword = await bcrypt.hash('password', 10);
+    await this.userModel.create([
+      { email: 'demo@example.com', password: hashedPassword },
+      { email: 'admin@example.com', password: hashedPassword },
+      { email: 'user@example.com', password: hashedPassword }
+    ]);
 
     // Create 5 organizations
     const orgs = await this.orgModel.create([

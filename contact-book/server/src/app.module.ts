@@ -7,6 +7,7 @@ import { ContactsModule } from './contacts/contacts.module';
 import { SeedService } from './seed/seed.service';
 import { Org, OrgSchema } from './orgs/schemas/org.schema';
 import { Contact, ContactSchema } from './contacts/schemas/contact.schema';
+import { User, UserSchema } from './auth/user.schema';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { Contact, ContactSchema } from './contacts/schemas/contact.schema';
     MongooseModule.forFeature([
       { name: Org.name, schema: OrgSchema },
       { name: Contact.name, schema: ContactSchema },
+      { name: User.name, schema: UserSchema },
     ]),
     AuthModule,
     OrgsModule,

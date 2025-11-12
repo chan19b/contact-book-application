@@ -192,6 +192,10 @@ Our Contact Book Application addresses these challenges by providing:
 
 ## Demo
 
+### Presentation
+
+**[View Project Presentation](https://claude.ai/public/artifacts/005509e4-79a9-484a-a6c9-6549d6419c5c?fullscreen=false)**
+
 ### Quick Start Demo
 
 1. **Login**: Use demo credentials (demo@example.com / password)
@@ -278,8 +282,7 @@ Mongoose Operation → MongoDB Atlas → Response Chain
 **3. Real-time Updates Flow**
 
 ```
-CRUD Operation → Database Change → Service Response →
-Controller Format → HTTP Response → Axios Handler →
+CRUD Operation (Create, Read, Update, and Delete) → Database Change → Service Response → Controller Format → HTTP Response → Axios Handler →
 React State Update → Component Re-render
 ```
 

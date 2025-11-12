@@ -15,6 +15,7 @@ interface Contact {
   orgId: string;
 }
 
+  // Login Details (make sure these match your backend demo user settings)
 export default function App() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [email, setEmail] = useState('demo@example.com');
@@ -49,30 +50,26 @@ export default function App() {
     try {
       setLoading(true);
       setError('');
-      
-      // Try to login first
-      try {
-        const { data } = await authApi.login(email, password);
-        setToken(data.token);
-        setLoggedIn(true);
-        return;
-      } catch (loginErr: any) {
-        // If login fails and it's the demo user, try to register first
-        if (email === 'demo@example.com' && loginErr.response?.status === 401) {
-          try {
-            await authApi.register(email, password);
-            const { data } = await authApi.login(email, password);
-            setToken(data.token);
-            setLoggedIn(true);
-            return;
-          } catch (registerErr: any) {
-            // If registration also fails, show the original login error
-          }
-        }
-        throw loginErr;
-      }
+      const { data } = await authApi.login(email, password);
+      setToken(data.token);
+      setLoggedIn(true);
     } catch (err: any) {
       setError(err.response?.data?.message || 'Login failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRegister = async () => {
+    try {
+      setLoading(true);
+      setError('');
+      await authApi.register(email, password);
+      const { data } = await authApi.login(email, password);
+      setToken(data.token);
+      setLoggedIn(true);
+    } catch (err: any) {
+      setError(err.response?.data?.message || 'Registration failed');
     } finally {
       setLoading(false);
     }
@@ -321,26 +318,46 @@ export default function App() {
             />
           </div>
           
-          <button
-            onClick={handleLogin}
-            disabled={loading}
-            style={{
-              width: '100%',
-              padding: '0.75rem',
-              backgroundColor: '#007bff',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              fontSize: '1rem',
-              cursor: loading ? 'not-allowed' : 'pointer',
-              opacity: loading ? 0.6 : 1
-            }}
-          >
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <button
+              onClick={handleLogin}
+              disabled={loading}
+              style={{
+                flex: 1,
+                padding: '0.75rem',
+                backgroundColor: '#007bff',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px',
+                fontSize: '1rem',
+                cursor: loading ? 'not-allowed' : 'pointer',
+                opacity: loading ? 0.6 : 1
+              }}
+            >
+              {loading ? 'Please wait...' : 'Login'}
+            </button>
+            <button
+              onClick={handleRegister}
+              disabled={loading}
+              style={{
+                flex: 1,
+                padding: '0.75rem',
+                backgroundColor: '#28a745',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px',
+                fontSize: '1rem',
+                cursor: loading ? 'not-allowed' : 'pointer',
+                opacity: loading ? 0.6 : 1
+              }}
+            >
+              {loading ? 'Please wait...' : 'Sign Up'}
+            </button>
+          </div>
           
           <p style={{ textAlign: 'center', marginTop: '1rem', color: '#666', fontSize: '0.9rem' }}>
-            Demo: demo@example.com / password
+            Demo: demo@example.com / password<br/>
+            Or create a new account with any email/password
           </p>
         </div>
       </div>
